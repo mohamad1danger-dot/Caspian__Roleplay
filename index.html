@@ -1,0 +1,1065 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AT-Samp | سرور GTA آنلاین</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --secondary: #16213e;
+            --accent: #0f3460;
+            --highlight: #e94560;
+            --light: #f5f5f5;
+            --dark: #0d0d1a;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --gradient: linear-gradient(135deg, #0f3460 0%, #16213e 100%);
+            --shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            --radius: 12px;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Vazirmatn', sans-serif;
+        }
+        
+        body {
+            background-color: var(--primary);
+            color: var(--light);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: var(--gradient);
+            padding: 1.2rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .logo img {
+            height: 50px;
+            border-radius: 50%;
+        }
+        
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #fff, #e94560);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        nav a {
+            color: var(--light);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+            transform: translateY(-2px);
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            border: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+        
+        .btn-primary {
+            background-color: var(--highlight);
+            color: white;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--highlight);
+            color: var(--highlight);
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: url('https://images.unsplash.com/photo-1534423861386-85a16f5d13fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 80vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 100%;
+        }
+        
+        .hero h2 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .server-info {
+            background: rgba(15, 52, 96, 0.8);
+            padding: 20px;
+            border-radius: var(--radius);
+            display: inline-block;
+            margin-top: 20px;
+        }
+        
+        .server-ip {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+        
+        .copy-btn {
+            background: var(--highlight);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .copy-btn:hover {
+            background: #d13254;
+        }
+        
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            display: inline-block;
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--highlight);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        
+        /* Shop Section */
+        .shop-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+            background: var(--accent);
+        }
+        
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            color: var(--highlight);
+        }
+        
+        .category-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* Forms */
+        .form-container {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: var(--radius);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--light);
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--highlight);
+        }
+        
+        /* Admin Panel */
+        .admin-panel {
+            background: var(--dark);
+            border-radius: var(--radius);
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .admin-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .admin-tab {
+            padding: 10px 20px;
+            background: transparent;
+            border: none;
+            color: var(--light);
+            cursor: pointer;
+            border-radius: var(--radius) var(--radius) 0 0;
+            transition: all 0.3s ease;
+        }
+        
+        .admin-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        /* Factions */
+        .factions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+        
+        .faction-card {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+        
+        .faction-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .faction-header {
+            padding: 20px;
+            text-align: center;
+            background: var(--accent);
+        }
+        
+        .faction-body {
+            padding: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark);
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: var(--highlight);
+            bottom: 0;
+            right: 0;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .server-ip {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* Secret Admin Access */
+        .secret-access {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .secret-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--highlight);
+            border: none;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .secret-btn:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: var(--secondary);
+            border-radius: var(--radius);
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .close-modal {
+            float: left;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--light);
+        }
+    </style>
+</head>
+<body>
+    <!-- Secret Admin Access Button -->
+    <div class="secret-access">
+        <button class="secret-btn" id="secretBtn"><i class="fas fa-user-shield"></i></button>
+    </div>
+
+    <!-- Secret Admin Access Modal -->
+    <div class="modal" id="adminModal">
+        <div class="modal-content">
+            <span class="close-modal" id="closeModal">&times;</span>
+            <h2>ورود به پنل مدیریت</h2>
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">نام کاربری</label>
+                    <input type="text" id="adminUsername" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="adminPassword">رمز عبور</label>
+                    <input type="password" id="adminPassword" class="form-control" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">ورود</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad fa-2x" style="color: #e94560;"></i>
+                    <h1>AT-Samp سرور</h1>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#home">صفحه اصلی</a></li>
+                        <li><a href="#shop">فروشگاه</a></li>
+                        <li><a href="#factions">فکشن‌ها</a></li>
+                        <li><a href="#support">پشتیبانی</a></li>
+                        <li><a href="#about">درباره ما</a></li>
+                    </ul>
+                </nav>
+                <div class="auth-buttons">
+                    <button class="btn btn-outline" id="loginBtn">ورود</button>
+                    <button class="btn btn-primary" id="registerBtn">ثبت نام</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2>به سرور AT-Samp خوش آمدید</h2>
+                <p>بهترین تجربه بازی GTA آنلاین با امکانات پیشرفته و جامعه فعال</p>
+                <div class="server-info">
+                    <div class="server-ip">
+                        <span>AT-Samp.ir:6666</span>
+                        <button class="copy-btn" id="copyIpBtn">
+                            <i class="fas fa-copy"></i> کپی آدرس
+                        </button>
+                    </div>
+                </div>
+                <button class="btn btn-primary" style="margin-top: 30px; padding: 12px 30px;">
+                    شروع بازی <i class="fas fa-play"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Section -->
+    <section id="shop">
+        <div class="container">
+            <div class="section-title">
+                <h2>فروشگاه سرور</h2>
+            </div>
+            <div class="shop-categories">
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-car"></i>
+                    </div>
+                    <h3>ماشین VIP</h3>
+                    <p>خرید ماشین‌های ویژه و اختصاصی</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <h3>R-Coin</h3>
+                    <p>خرید سکه‌های بازی برای امتیازات ویژه</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h3>پول بازی</h3>
+                    <p>افزایش موجودی حساب بازی</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <h3>اسکین</h3>
+                    <p>ظاهرهای اختصاصی برای شخصیت شما</p>
+                </div>
+                <div class="category-card">
+                    <div class="category-icon">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>پریمیوم</h3>
+                    <p>عضویت ویژه با امکانات خاص</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Factions Section -->
+    <section id="factions">
+        <div class="container">
+            <div class="section-title">
+                <h2>فکشن‌های سرور</h2>
+            </div>
+            
+            <h3 style="margin-bottom: 20px; color: var(--highlight);">فکشن‌های دولتی</h3>
+            <div class="factions-grid">
+                <div class="faction-card">
+                    <div class="faction-header">
+                        <h3>ارتش (Army)</h3>
+                    </div>
+                    <div class="faction-body">
+                        <p>عضویت در نیروی نظامی سرور و حفظ امنیت</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">درخواست عضویت</button>
+                    </div>
+                </div>
+                <div class="faction-card">
+                    <div class="faction-header">
+                        <h3>اخبار (News)</h3>
+                    </div>
+                    <div class="faction-body">
+                        <p>گزارش رویدادها و اخبار سرور</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">درخواست عضویت</button>
+                    </div>
+                </div>
+                <div class="faction-card">
+                    <div class="faction-header">
+                        <h3>پلیس (LSPD)</h3>
+                    </div>
+                    <div class="faction-body">
+                        <p>حفظ نظم و قانون در شهر</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">درخواست عضویت</button>
+                    </div>
+                </div>
+            </div>
+            
+            <h3 style="margin-bottom: 20px; margin-top: 40px; color: var(--highlight);">فکشن‌های غیردولتی</h3>
+            <div class="factions-grid">
+                <div class="faction-card">
+                    <div class="faction-header">
+                        <h3>گروگان‌گیران</h3>
+                    </div>
+                    <div class="faction-body">
+                        <p>فعالیت در زمینه‌های غیرقانونی</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">درخواست عضویت</button>
+                    </div>
+                </div>
+                <div class="faction-card">
+                    <div class="faction-header">
+                        <h3>قاچاقچیان</h3>
+                    </div>
+                    <div class="faction-body">
+                        <p>فعالیت در زمینه قاچاق مواد</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">درخواست عضویت</button>
+                    </div>
+                </div>
+                <div class="faction-card">
+                    <div class="faction-header">
+                        <h3>مافیا</h3>
+                    </div>
+                    <div class="faction-body">
+                        <p>سازمان‌های مخفی و قدرتمند</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 15px;">درخواست عضویت</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Support Section -->
+    <section id="support">
+        <div class="container">
+            <div class="section-title">
+                <h2>پشتیبانی و ارتباط</h2>
+            </div>
+            <div class="factions-grid">
+                <div class="form-container">
+                    <h3 style="text-align: center; margin-bottom: 20px;">ثبت شکایت و پیشنهاد</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="complaintSubject">موضوع</label>
+                            <input type="text" id="complaintSubject" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="complaintMessage">پیام</label>
+                            <textarea id="complaintMessage" class="form-control" rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">ارسال</button>
+                    </form>
+                </div>
+                
+                <div class="form-container">
+                    <h3 style="text-align: center; margin-bottom: 20px;">آموزش اتصال به سرور</h3>
+                    <div style="background: var(--dark); padding: 20px; border-radius: var(--radius);">
+                        <ol style="padding-right: 20px;">
+                            <li style="margin-bottom: 10px;">نرم‌افزار SAMP را اجرا کنید</li>
+                            <li style="margin-bottom: 10px;">از منوی بالا روی گزینه "سرورها" کلیک کنید</li>
+                            <li style="margin-bottom: 10px;">گزینه "افزودن سرور" را انتخاب کنید</li>
+                            <li style="margin-bottom: 10px;">آدرس AT-Samp.ir:6666 را وارد کنید</li>
+                            <li style="margin-bottom: 10px;">روی سرور کلیک کرده و "اتصال" را بزنید</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>درباره ما</h3>
+                    <p>سرور AT-Samp با بیش از 5 سال سابقه، یکی از معتبرترین سرورهای GTA آنلاین فارسی است که با امکانات پیشرفته و جامعه فعال خود، تجربه‌ای بی‌نظیر را برای بازیکنان فراهم می‌کند.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>لینک‌های مفید</h3>
+                    <ul style="list-style: none;">
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light); text-decoration: none;">قوانین سرور</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light); text-decoration: none;">دانلود SAMP</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light); text-decoration: none;">آپدیت‌ها</a></li>
+                        <li style="margin-bottom: 10px;"><a href="#" style="color: var(--light); text-decoration: none;">فروم انجمن</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h3>ارتباط با ما</h3>
+                    <p><i class="fas fa-envelope"></i> Email: support@at-samp.ir</p>
+                    <p><i class="fas fa-phone"></i> Telegram: @AT_Samp_Support</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>کلیه حقوق مادی و معنوی این وبسایت متعلق به سرور AT-Samp می‌باشد.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Secret Admin Access
+        let secretSequence = [];
+        const correctSequence = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'KeyB', 'KeyA'];
+        
+        document.addEventListener('keydown', (e) => {
+            secretSequence.push(e.code);
+            if (secretSequence.length > correctSequence.length) {
+                secretSequence.shift();
+            }
+            
+            if (secretSequence.join() === correctSequence.join()) {
+                document.getElementById('adminModal').style.display = 'flex';
+                secretSequence = [];
+            }
+        });
+        
+        document.getElementById('secretBtn').addEventListener('click', () => {
+            document.getElementById('adminModal').style.display = 'flex';
+        });
+        
+        document.getElementById('closeModal').addEventListener('click', () => {
+            document.getElementById('adminModal').style.display = 'none';
+        });
+        
+        // Copy IP Address
+        document.getElementById('copyIpBtn').addEventListener('click', () => {
+            const ipText = 'AT-Samp.ir:6666';
+            navigator.clipboard.writeText(ipText).then(() => {
+                alert('آدرس سرور کپی شد!');
+            });
+        });
+        
+        // Admin Login Form
+        document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            // Simple validation
+            if (username && password) {
+                alert('با موفقیت وارد پنل مدیریت شدید!');
+                document.getElementById('adminModal').style.display = 'none';
+                // Redirect to admin panel in a real implementation
+            } else {
+                alert('لطفاً نام کاربری و رمز عبور را وارد کنید!');
+            }
+        });
+        
+        // Login/Register Buttons
+        document.getElementById('loginBtn').addEventListener('click', () => {
+            alert('سیستم ورود کاربران - در حال توسعه');
+        });
+        
+        document.getElementById('registerBtn').addEventListener('click', () => {
+            alert('سیستم ثبت نام کاربران - در حال توسعه');
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                document.querySelector(targetId).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>Arya: @Arya1387aaa
+                    </p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>تمامی حقوق برای Caspian Roleplay محفوظ است. © ۲۰۲۳</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // اطلاعات ادمین‌ها
+        const admins = [
+            { username: "Taha", password: "Taha138991", rank: 5, rubika: "@Tahahgao" },
+            { username: "Arya", password: "Arya1387", rank: 4, rubika: "@Arya1387aaa" }
+        ];
+        
+        // اطلاعات فروشگاه
+        const shopItems = {
+            cars: [
+                { name: "Lamborghini Aventador", price: 500000, description: "ماشین سوپر اسپرت VIP" },
+                { name: "BMW M5", price: 250000, description: "سدان اسپرت آلمانی" }
+            ],
+            money: [
+                { name: "۱۰۰,۰۰۰$ پول بازی", price: 10000, description: "افزایش موجودی حساب" },
+                { name: "۵۰۰,۰۰۰$ پول بازی", price: 45000, description: "بسته طلایی پول" }
+            ],
+            coins: [
+                { name: "۱۰۰ R-Coin", price: 15000, description: "ارز اختصاصی سرور" },
+                { name: "۵۰۰ R-Coin", price: 70000, description: "بسته بزرگ R-Coin" }
+            ],
+            premium: [
+                { name: "عضویت ۱ ماهه", price: 30000, description: "دسترسی به امکانات ویژه" },
+                { name: "عضویت ۳ ماهه", price: 80000, description: "عضویت پریمیوم" }
+            ],
+            skins: [
+                { name: "اسکین پلیس ویژه", price: 20000, description: "ظاهر اختصاصی پلیس" },
+                { name: "اسکین گنگستر", price: 15000, description: "ظاهر گنگستر حرفه‌ای" }
+            ]
+        };
+        
+        let currentAdmin = null;
+        let currentShopCategory = 'cars';
+        
+        // نمایش بخش‌های مختلف سایت
+        function showSection(section) {
+            document.getElementById('home-section').style.display = 'none';
+            document.getElementById('shop-section').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'none';
+            
+            if (section === 'home') {
+                document.getElementById('home-section').style.display = 'block';
+            } else if (section === 'shop') {
+                document.getElementById('shop-section').style.display = 'block';
+                showShopCategory('cars');
+            }
+        }
+        
+        // نمایش پنل ادمین
+        function showAdminPanel() {
+            if (!currentAdmin) {
+                loginAdmin();
+            } else {
+                document.getElementById('home-section').style.display = 'none';
+                document.getElementById('shop-section').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+            }
+        }
+        
+        // ورود به پنل ادمین
+        function loginAdmin() {
+            const username = prompt("نام کاربری ادمین:");
+            const password = prompt("رمز عبور:");
+            
+            const admin = admins.find(a => a.username === username && a.password === password);
+            
+            if (admin) {
+                currentAdmin = admin;
+                showAdminPanel();
+                document.getElementById('admin-welcome').textContent = `خوش آمدید: ${admin.username} (رتبه ${admin.rank})`;
+                updateAdminList();
+                alert("با موفقیت وارد شدید!");
+            } else {
+                alert("نام کاربری یا رمز عبور اشتباه است!");
+            }
+        }
+        
+        // خروج از پنل ادمین
+        function logoutAdmin() {
+            currentAdmin = null;
+            showSection('home');
+            alert("با موفقیت خارج شدید!");
+        }
+        
+        // تغییر تب‌های پنل ادمین
+        function switchAdminTab(tabName) {
+            document.querySelectorAll('.admin-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.admin-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            event.target.classList.add('active');
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+        
+        // به‌روزرسانی لیست ادمین‌ها
+        function updateAdminList() {
+            const adminsList = document.getElementById('admins-list');
+            adminsList.innerHTML = '';
+            
+            admins.forEach(admin => {
+                const adminItem = document.createElement('div');
+                adminItem.className = 'admin-item';
+                adminItem.innerHTML = `
+                    <div>
+                        <strong>${admin.username}</strong> - رتبه ${getRankName(admin.rank)}
+                        <br><small>روبیکا: ${admin.rubika}</small>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn btn-secondary" onclick="editAdmin('${admin.username}')">ویرایش</button>
+                        ${admin.username !== currentAdmin.username ? 
+                            `<button class="btn btn-danger" onclick="deleteAdmin('${admin.username}')">حذف</button>` : 
+                            '<button class="btn" disabled>حذف</button>'
+                        }
+                    </div>
+                `;
+                adminsList.appendChild(adminItem);
+            });
+        }
+        
+        // گرفتن نام رتبه
+        function getRankName(rank) {
+            const rankNames = {
+                1: 'ادمین پایه',
+                2: 'ادمین میانی', 
+                3: 'ادمین ارشد',
+                4: 'سوپر ادمین',
+                5: 'مدیر کل'
+            };
+            return rankNames[rank] || rank;
+        }
+        
+        // افزودن ادمین جدید
+        function addAdmin() {
+            if (!currentAdmin || currentAdmin.rank < 4) {
+                alert("شما دسترسی لازم برای افزودن ادمین جدید را ندارید!");
+                return;
+            }
+            
+            const username = document.getElementById('new-admin-username').value;
+            const password = document.getElementById('new-admin-password').value;
+            const rank = parseInt(document.getElementById('new-admin-rank').value);
+            const rubika = document.getElementById('new-admin-rubika').value;
+            
+            if (!username || !password || !rubika) {
+                alert("لطفا تمام فیلدها را پر کنید!");
+                return;
+            }
+            
+            if (admins.find(a => a.username === username)) {
+                alert("این نام کاربری قبلا استفاده شده است!");
+                return;
+            }
+            
+            admins.push({ username, password, rank, rubika });
+            updateAdminList();
+            
+            document.getElementById('new-admin-username').value = '';
+            document.getElementById('new-admin-password').value = '';
+            document.getElementById('new-admin-rubika').value = '';
+            
+            alert("ادمین جدید با موفقیت اضافه شد!");
+        }
+        
+        // نمایش دسته‌بندی فروشگاه
+        function showShopCategory(category) {
+            currentShopCategory = category;
+            const shopItemsContainer = document.getElementById('shop-items');
+            shopItemsContainer.innerHTML = '';
+            
+            if (shopItems[category]) {
+                shopItems[category].forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'shop-item';
+                    itemElement.innerHTML = `
+                        <div class="item-image">
+                            <i class="fas fa-${getCategoryIcon(category)}"></i>
+                        </div>
+                        <div class="item-content">
+                            <h3 class="item-title">${item.name}</h3>
+                            <p>${item.description}</p>
+                            <div class="item-price">${item.price.toLocaleString()} تومان</div>
+                            <button class="btn" style="width: 100%;">خرید</button>
+                        </div>
+                    `;
+                    shopItemsContainer.appendChild(itemElement);
+                });
+            }
+        }
+        
+        // گرفتن آیکون دسته‌بندی
+        function getCategoryIcon(category) {
+            const icons = {
+                cars: 'car',
+                money: 'money-bill-wave',
+                coins: 'coins',
+                premium: 'gem',
+                skins: 'user'
+            };
+            return icons[category] || 'shopping-cart';
+        }
+        
+        // افزودن آیتم به فروشگاه
+        function addShopItem() {
+            if (!currentAdmin || currentAdmin.rank < 5) {
+                alert("فقط مدیر کل می‌تواند آیتم به فروشگاه اضافه کند!");
+                return;
+            }
+            
+            const category = document.getElementById('item-category').value;
+            const name = document.getElementById('item-name').value;
+            const price = parseInt(document.getElementById('item-price').value);
+            const description = document.getElementById('item-description').value;
+            
+            if (!name || !price || !description) {
+                alert("لطفا تمام فیلدها را پر کنید!");
+                return;
+            }
+            
+            if (!shopItems[category]) {
+                shopItems[category] = [];
+            }
+            
+            shopItems[category].push({ name, price, description });
+            alert("آیتم جدید با موفقیت به فروشگاه اضافه شد!");
+            
+            document.getElementById('item-name').value = '';
+            document.getElementById('item-price').value = '';
+            document.getElementById('item-description').value = '';
+        }
+        
+        // مقداردهی اولیه
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('home');
+        });
+    </script>
+</body>
+</html>
